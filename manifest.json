@@ -1,10 +1,11 @@
 {
-   "action": {
+   "browser_action": {
       "default_icon": "icon-32x32.png",
       "default_popup": "popup.html"
    },
    "background": {
-      "service_worker": "background.js"
+      "scripts": ["background.js"],
+      "persistent": false
    },
    "content_scripts": [ {
       "js": [ "content.js" ],
@@ -21,23 +22,14 @@
       "run_at": "document_end"
    } ],
    "description": "Transposes the audio when using the transpose feature on Chordify. Also works on YouTube.",
-   "host_permissions": [ "https://chordify.net/", "https://www.youtube.com/", "https://www.youtube-nocookie.com/", "https://music.youtube.com/" ],
+   "permissions": [ "activeTab", "https://chordify.net/", "https://www.youtube.com/", "https://www.youtube-nocookie.com/", "https://music.youtube.com/" ],
    "icons": {
       "128": "icon-128x128.png",
       "32": "icon-32x32.png",
       "48": "icon-48x48.png"
    },
-   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAurZL7wvAUSRzwYEpNvNsdhN9vpfBz7Cirh4VjkRj9GSF2YRZzjbmrd4v5uOftWOq6MiA+OzB0irIFTcKSk1hcs7hbNQDvALKHK49fG77IKlwnRJb2Pe/V8zi7AKR/PD2G3SMX0yMW1RZjQaHyIbul0ThL4p1PzIowybxkroMWDK46hYQA1LyiKPbLevl0OTH9jrm3inwyuJ4TZYoYEzmnH4SX7ZwhbS5CI9ElgM6AORYIeS6kB/KzWjfAm+EIPDkDMNbWbto+1zTBOoAGv3PWTzqUXYmUMQaBOxb9N2ilZsCwp104i7Uyqnq0vX9qpJv33ppR2gP8xHVah2cBO4prQIDAQAB",
-   "manifest_version": 3,
+   "manifest_version": 2,
    "name": "Transpose by Chordify",
-   "permissions": [ "activeTab" ],
-   "update_url": "https://clients2.google.com/service/update2/crx",
    "version": "0.4.7",
-   "web_accessible_resources": [ {
-      "matches": [ "https://chordify.net/*" ],
-      "resources": [ "inject-songpage.js" ]
-   }, {
-      "matches": [ "https://www.youtube-nocookie.com/*", "https://www.youtube.com/*" ],
-      "resources": [ "SignalsmithStretch.js", "inject.js" ]
-   } ]
+   "web_accessible_resources": [ "inject-songpage.js", "SignalsmithStretch.js", "inject.js" ]
 }
