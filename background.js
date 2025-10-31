@@ -22,17 +22,17 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 			// This is captured by chordify-embed again, to apply the pitch there
 			chrome.tabs.sendMessage(currentTabId, { type: 'SET_TRANSPOSE', message: request.message });
 
-			chrome.action.setBadgeText({text: request.message == 0 ? '' : request.message.toString(), tabId: currentTabId});
+			chrome.browserAction.setBadgeText({text: request.message == 0 ? '' : request.message.toString(), tabId: currentTabId});
 			
 			// Chordify's light-blue
-			chrome.action.setBadgeBackgroundColor({color: '#329dff', tabId: currentTabId});
-			chrome.action.setBadgeTextColor({color: 'white', tabId: currentTabId});
+			chrome.browserAction.setBadgeBackgroundColor({color: '#329dff', tabId: currentTabId});
+			chrome.browserAction.setBadgeTextColor({color: 'white', tabId: currentTabId});
 
 		} else if( request.type === 'IS_PREMIUM' ){
 			if( request.data === false ){
-				chrome.action.setBadgeBackgroundColor({color: 'red', tabId: currentTabId});
-				chrome.action.setBadgeTextColor({color: 'white', tabId: currentTabId});
-				chrome.action.setBadgeText({text: '!', tabId: currentTabId})
+				chrome.browserAction.setBadgeBackgroundColor({color: 'red', tabId: currentTabId});
+				chrome.browserAction.setBadgeTextColor({color: 'white', tabId: currentTabId});
+				chrome.browserAction.setBadgeText({text: '!', tabId: currentTabId})
 			}
 		} 
 
